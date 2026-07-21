@@ -4,4 +4,4 @@ langchain
 langchain-groq
 langgraph
 fastapi
-serpapi
+google_search_results

@@ -5,7 +5,7 @@ from typing import TypedDict,List,Any,Annotated
 from pydantic import BaseModel
 from operator import add
 import json,os,re
-from serpapi import GoogleSearch
+from serpapi.google_search import GoogleSearch
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
