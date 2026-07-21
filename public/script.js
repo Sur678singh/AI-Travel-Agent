@@ -1,5 +1,5 @@
 // Configuration
-const API_URL = 'http://localhost:8000/TravelRes';
+const API_URL = 'https://ai-travel-agent-znkc.onrender.com/TravelRes';
 
 // DOM Elements
 const searchForm = document.getElementById('searchForm');
