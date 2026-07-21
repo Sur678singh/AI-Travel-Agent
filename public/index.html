@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelAI - Your Intelligent Travel Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="/public/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path>
+                    <path d="M9 11l3 3 5-5"></path>
+                </svg>
+                <h1>TravelAI</h1>
+            </div>
+            <p class="tagline">Your Intelligent Travel Companion</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h2 class="hero-title">Plan Your Perfect Trip</h2>
+                <p class="hero-subtitle">Describe your dream travel in one sentence, and let AI find the best flights and hotels for you</p>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-card">
+                    <form id="searchForm" class="search-form">
+                        <div class="input-group">
+                            <input 
+                                type="text" 
+                                id="queryInput" 
+                                placeholder="E.g., 'I want to fly from Mumbai to Tokyo in October with a budget of $1500'"
+                                class="search-input"
+                                required
+                            >
+                            <button type="submit" class="search-btn" id="searchBtn">
+                                <span>Search</span>
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="search-hint">✨ Powered by AI | Real-time flight and hotel data</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state hidden">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>Finding your perfect travel options...</p>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="error-state hidden">
+            <div class="error-message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <p id="errorText"></p>
+                <button class="retry-btn" onclick="document.getElementById('errorState').classList.add('hidden')">Try Again</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <div class="container">
+                <!-- Trip Summary -->
+                <div class="trip-summary">
+                    <div class="summary-card">
+                        <h3 class="summary-title">Trip Details</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="label">From</span>
+                                <span class="value" id="summaryOrigin">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">To</span>
+                                <span class="value" id="summaryDestination">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Depart</span>
+                                <span class="value" id="summaryDeparture">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="label">Return</span>
+                                <span class="value" id="summaryReturn">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="flights">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17.8 19.2 16 11h.5c.8-1 1.5-2 1.5-3.5A2.5 2.5 0 0 0 13 5.5a2.5 2.5 0 0 0-5 0A2.5 2.5 0 0 0 3.5 8c0 1.5.7 2.5 1.5 3.5h.5L6.2 19.2"></path>
+                            <path d="M3.5 11H13"></path>
+                        </svg>
+                        Flights
+                    </button>
+                    <button class="tab-btn" data-tab="hotels">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 4v16H6V4m0 8h12M6 4h12v2H6z"></path>
+                        </svg>
+                        Hotels
+                    </button>
+                    <button class="tab-btn" data-tab="recommendations">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        Recommendations
+                    </button>
+                </div>
+
+                <!-- Flights Tab -->
+                <div class="tab-content active" id="flightsTab">
+                    <div id="flightsList" class="results-grid">
+                        <!-- Flights will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Hotels Tab -->
+                <div class="tab-content" id="hotelsTab">
+                    <div id="hotelsList" class="results-grid">
+                        <!-- Hotels will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Recommendations Tab -->
+                <div class="tab-content" id="recommendationsTab">
+                    <div class="recommendation-card">
+                        <div class="recommendation-header">
+                            <h3>AI Recommendation</h3>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"></path>
+                            </svg>
+                        </div>
+                        <div id="recommendationText" class="recommendation-text">
+                            <!-- Recommendation will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 TravelAI. Powered by advanced AI recommendations.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
